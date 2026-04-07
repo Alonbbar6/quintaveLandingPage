@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quintave — Track Your Money, Understand Your Life</title>
+  <meta name="description" content="Quintave is a personal finance tracker built around awareness, not shame. Free 7-day trial, then just $8 once. No subscription ever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue:    #4B82C5;
+      --mid:     #86A8E7;
+      --cyan:    #9AF0F7;
+      --dark:    #0f172a;
+      --text:    #1e293b;
+      --muted:   #64748b;
+      --bg:      #f8fafc;
+      --card:    #ffffff;
+      --border:  #e2e8f0;
+      --grad:    linear-gradient(135deg, #4B82C5 0%, #86A8E7 55%, #9AF0F7 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(248,250,252,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.25rem; font-weight: 800;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--grad); color: white;
+      padding: 10px 22px; border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(134,168,231,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(75,130,197,0.1); color: var(--blue);
+      border: 1px solid rgba(75,130,197,0.25);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .hero h1 span {
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 44px;
+      font-weight: 400;
+    }
+    .hero-buttons {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 64px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--grad); color: white;
+      padding: 16px 32px; border-radius: 50px;
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(75,130,197,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(75,130,197,0.45); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: white; color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 16px 32px; border-radius: 50px;
+      font-size: 1rem; font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+    .hero-pricing {
+      font-size: 0.875rem; color: var(--muted);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    }
+    .hero-pricing .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
+
+    /* ── PHONE MOCKUP ── */
+    .phone-wrap {
+      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+      margin-top: 80px;
+    }
+    .phone {
+      width: 220px;
+      background: var(--dark);
+      border-radius: 40px;
+      padding: 10px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.08);
+      transform: perspective(1200px) rotateY(0deg);
+      transition: transform 0.4s;
+    }
+    .phone:hover { transform: perspective(1200px) rotateY(-4deg) translateY(-6px); }
+    .phone:nth-child(2) { transform: perspective(1200px) rotateY(0deg) translateY(-20px); }
+    .phone:nth-child(2):hover { transform: perspective(1200px) rotateY(0deg) translateY(-26px); }
+    .phone:nth-child(3) { transform: perspective(1200px) rotateY(4deg); }
+    .phone:nth-child(3):hover { transform: perspective(1200px) rotateY(4deg) translateY(-6px); }
+    .phone img {
+      width: 100%; border-radius: 32px;
+      display: block;
+    }
+    .phone-placeholder {
+      width: 100%; aspect-ratio: 9/19.5; border-radius: 32px;
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .phone-placeholder .icon { font-size: 2.5rem; }
+    .phone-placeholder p { font-size: 0.75rem; color: #64748b; text-align: center; padding: 0 16px; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 24px; }
+    .section-label {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted); max-width: 520px;
+      margin-bottom: 56px;
+    }
+    .center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px; max-width: 1000px; margin: 0 auto;
+    }
+    .step {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+      padding: 32px; background: var(--bg);
+      border-radius: 20px; border: 1px solid var(--border);
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--grad); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 800;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; }
+    .step p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── ENVELOPES ── */
+    .envelopes-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; max-width: 900px; margin: 0 auto;
+    }
+    .envelope {
+      padding: 24px; border-radius: 20px;
+      border: 1.5px solid var(--border); background: white;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .envelope:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .envelope-emoji { font-size: 2rem; }
+    .envelope h3 { font-size: 0.95rem; font-weight: 700; }
+    .envelope p { font-size: 0.8rem; color: var(--muted); }
+    .envelope .pct {
+      margin-top: auto; font-size: 0.75rem; font-weight: 700;
+      color: var(--blue);
+    }
+
+    /* ── FEATURES ── */
+    .features-bg { background: var(--bg); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; max-width: 1000px; margin: 0 auto;
+    }
+    .feature {
+      padding: 32px; border-radius: 24px;
+      background: white; border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 18px;
+    }
+    .feature h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── PRICING ── */
+    .pricing { background: white; border-top: 1px solid var(--border); }
+    .pricing-card {
+      max-width: 420px; margin: 0 auto;
+      border: 2px solid var(--blue);
+      border-radius: 28px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(75,130,197,0.15);
+    }
+    .pricing-top {
+      background: var(--grad); padding: 40px 40px 32px;
+      text-align: center; color: white;
+    }
+    .pricing-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 14px; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .pricing-price {
+      font-size: 4rem; font-weight: 900; line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-price sup { font-size: 1.5rem; vertical-align: super; }
+    .pricing-once { font-size: 0.875rem; opacity: 0.85; }
+    .pricing-body { padding: 32px 40px; background: white; }
+    .pricing-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+    .pricing-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.9rem;
+    }
+    .pricing-list li::before {
+      content: "✓";
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(75,130,197,0.1); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+    }
+    .pricing-cta {
+      display: block; width: 100%; text-align: center;
+      background: var(--grad); color: white;
+      padding: 16px; border-radius: 14px;
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .pricing-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    .pricing-note {
+      text-align: center; font-size: 0.8rem; color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* ── TESTIMONIAL ── */
+    .quote-section { background: var(--bg); }
+    .quote-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; max-width: 900px; margin: 0 auto;
+    }
+    .quote {
+      background: white; border-radius: 20px; padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 12px; }
+    .quote p { font-size: 0.9rem; color: var(--text); line-height: 1.65; margin-bottom: 16px; }
+    .quote-author { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--grad); color: white;
+      text-align: center; padding: 100px 24px;
+    }
+    .cta-banner h2 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 900; letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .cta-banner p { font-size: 1.05rem; opacity: 0.9; margin-bottom: 40px; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: white; color: var(--blue);
+      padding: 16px 36px; border-radius: 50px;
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: #94a3b8;
+      padding: 48px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      font-size: 1.1rem; font-weight: 800;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { color: #64748b; text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+    .footer-copy { font-size: 0.8rem; color: #475569; width: 100%; text-align: center; margin-top: 8px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .hero { padding: 100px 20px 60px; }
+      .phone-wrap { gap: 12px; }
+      .phone { width: 160px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Quintave</span>
+  <a href="https://apps.apple.com/us/app/quintave/id6759624736" class="nav-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M8 12l4 4 4-4M12 8v8"/></svg>
+    Download Free
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Free 7-Day Trial — No Credit Card
+  </div>
+
+  <h1>Track your money.<br /><span>Understand your life.</span></h1>
+
+  <p class="hero-sub">
+    Quintave is the personal finance tracker built around awareness, not shame. Know where every dollar goes — and why.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="https://apps.apple.com/us/app/quintave/id6759624736" class="btn-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on App Store
+    </a>
+    <a href="#features" class="btn-secondary">
+      See how it works
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-pricing">
+    <span>Free for 7 days</span>
+    <span class="dot"></span>
+    <span>Then $8 once</span>
+    <span class="dot"></span>
+    <span>No subscription ever</span>
+  </div>
+
+  <!-- Phone mockups -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <img src="Simulator Screenshot - iPhone 17 Pro - 2026-04-07 at 10.51.31.png" alt="Quintave dashboard summary" loading="lazy" />
+    </div>
+    <div class="phone">
+      <img src="Simulator Screenshot - iPhone 17 Pro - 2026-04-07 at 10.51.57.png" alt="Quintave timeline monthly view" loading="lazy" />
+    </div>
+    <div class="phone">
+      <img src="Simulator Screenshot - iPhone 17 Pro - 2026-04-07 at 10.52.59.png" alt="Quintave goals screen" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="center" style="max-width:1000px;margin:0 auto;">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Simple by design</h2>
+    <p class="section-sub">Four steps to total financial clarity.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Download free</h3>
+      <p>No account needed. Open the app and you are in — 7 days fully free.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Log transactions</h3>
+      <p>Add income and expenses in seconds. Tag each as Planned, Unplanned, or Impulse.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Watch patterns emerge</h3>
+      <p>Your 5 envelopes fill up. You see exactly where your money goes and why.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Unlock for life</h3>
+      <p>Love it? Pay $8 once. No monthly fees, no subscription, no catch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ENVELOPES -->
+<section id="features" style="background: var(--bg);">
+  <div class="center" style="max-width:900px;margin:0 auto;">
+    <div class="section-label">The system</div>
+    <h2 class="section-title">Your money in 5 envelopes</h2>
+    <p class="section-sub">Every dollar you earn is automatically split across 5 areas of your life — 20% each.</p>
+  </div>
+  <div class="envelopes-grid">
+    <div class="envelope">
+      <div class="envelope-emoji">🎮</div>
+      <h3>Play Money</h3>
+      <p>Entertainment, hobbies, fun</p>
+      <div class="pct">20%</div>
+    </div>
+    <div class="envelope">
+      <div class="envelope-emoji">🛒</div>
+      <h3>Expenses</h3>
+      <p>Bills, groceries, daily life</p>
+      <div class="pct">20%</div>
+    </div>
+    <div class="envelope">
+      <div class="envelope-emoji">🏦</div>
+      <h3>Savings</h3>
+      <p>Emergency fund and goals</p>
+      <div class="pct">20%</div>
+    </div>
+    <div class="envelope">
+      <div class="envelope-emoji">📈</div>
+      <h3>Investments</h3>
+      <p>Long-term wealth building</p>
+      <div class="pct">20%</div>
+    </div>
+    <div class="envelope">
+      <div class="envelope-emoji">📚</div>
+      <h3>Education</h3>
+      <p>Courses and self-improvement</p>
+      <div class="pct">20%</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bg">
+  <div class="center" style="max-width:1000px;margin:0 auto;">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything you need</h2>
+    <p class="section-sub">Built for people who want awareness, not a spreadsheet.</p>
+  </div>
+  <div class="features-grid" style="max-width:1000px;margin:0 auto;">
+    <div class="feature">
+      <div class="feature-icon">💸</div>
+      <h3>Transactions</h3>
+      <p>Log every income and expense in seconds. The Planned / Unplanned / Impulse tag reveals more about your habits than any other tool.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>Goals</h3>
+      <p>Set a savings target, pick a date, and watch a progress bar fill up. Whether it is a holiday or an emergency fund — keep it in view.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔄</div>
+      <h3>Habits</h3>
+      <p>Turn recurring costs and income into trackable habits. Complete them with a tap, build streaks, and stay consistent.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📖</div>
+      <h3>Journey Journal</h3>
+      <p>Reflect on your relationship with money using guided prompts. Every entry captures a financial snapshot so you can see real growth.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📅</div>
+      <h3>Timeline</h3>
+      <p>Browse your transaction history by day, week, or month. Spot the patterns that are quietly draining your wallet.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <h3>Dashboard</h3>
+      <p>See your Money In, Money Out, and Net at a glance. Know exactly which envelopes are overspent before it becomes a problem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="center">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple, honest pricing</h2>
+    <p class="section-sub" style="margin-bottom:48px;">No tricks. No recurring charges. Pay once, use it forever.</p>
+  </div>
+  <div class="pricing-card">
+    <div class="pricing-top">
+      <div class="pricing-badge">Lifetime Access</div>
+      <div class="pricing-price"><sup>$</sup>8</div>
+      <div class="pricing-once">One-time payment — own it forever</div>
+    </div>
+    <div class="pricing-body">
+      <ul class="pricing-list">
+        <li>7-day free trial — no credit card needed</li>
+        <li>All 5 envelopes unlocked</li>
+        <li>Unlimited transactions, goals and habits</li>
+        <li>Journey journal with financial snapshots</li>
+        <li>Timeline view (daily, weekly, monthly)</li>
+        <li>No subscription, no recurring fees</li>
+        <li>All future updates included</li>
+      </ul>
+      <a href="#download" class="pricing-cta">Start your free trial</a>
+      <p class="pricing-note">Free for 7 days. $8 after. Cancel anytime before the trial ends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="quote-section">
+  <div class="center" style="max-width:900px;margin:0 auto;">
+    <div class="section-label">Reviews</div>
+    <h2 class="section-title">People love Quintave</h2>
+    <p class="section-sub" style="margin-bottom:48px;">Real feedback from people who changed how they think about money.</p>
+  </div>
+  <div class="quote-grid" style="max-width:900px;margin:0 auto;">
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"I have tried every budgeting app out there. Quintave is the first one that made me actually understand my spending instead of just feel guilty about it."</p>
+      <div class="quote-author">— Sarah M.</div>
+    </div>
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"The Impulse tag is a game changer. I never realized how many small impulse buys were adding up until I started tracking the behavior, not just the amount."</p>
+      <div class="quote-author">— James T.</div>
+    </div>
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"$8 once and no subscription? I was waiting for the catch. There is no catch. Best $8 I have spent."</p>
+      <div class="quote-author">— Priya K.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="download">
+  <h2>Start understanding your money today.</h2>
+  <p>Free for 7 days. Then just $8 — once. No subscription ever.</p>
+  <a href="https://apps.apple.com/us/app/quintave/id6759624736" class="btn-white">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Download on the App Store
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Quintave</span>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://alonbbar6.github.io/quintave-privacy">Privacy Policy</a>
+    <a href="https://alonbbar6.github.io/quintave-privacy">Support</a>
+  </div>
+  <div class="footer-copy">© 2025 Quintave. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
